@@ -170,6 +170,27 @@ main h2 {
     border-radius: 10px;
 }
 
+.filtros {
+    display: flex;
+    justify-content: start;
+    gap: 15px;
+    padding: 30px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 12px;
+    border: 2px solid #1982C4;
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+.filtros input {
+    background-color: #e2f1fa;
+    width: 70%;
+    margin-left: 20px;
+}
+
 .lista-brinquedos {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -366,5 +387,68 @@ main h2 {
 @media (max-width: 500px) {
     #lista-carrinho li {
         flex-wrap: wrap;
+    }
+}
+
+footer {
+    background-color: var(--azul);
+    color: var(--branco);
+    border-top: 6px solid var(--amarelo);
+}
+
+.footer-conteudo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 80px;
+    padding: 40px 20px;
+}
+
+.footer-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-marca img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.footer-marca p {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.footer-marca span {
+    color: var(--amarelo);
+}
+
+footer h4 {
+    color: var(--amarelo);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.footer-alunos ul {
+    list-style: none;
+    line-height: 1.8;
+}
+
+.footer-copy {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.15);
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .footer-conteudo {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
     }
 }

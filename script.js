@@ -36,6 +36,34 @@ function formatarPreco(valor) {
 }
 
 //=========== Pagina de Produtos ===========
+const campoBusca = document.getElementById("campo-busca");
+const filtroCategoria = document.getElementById("filtro-categoria");
+
+const produtos = document.querySelectorAll(".lista-brinquedos > div");
+
+function filtrarProdutos() {
+    const busca = campoBusca.value.toLowerCase();
+    const categoria = filtroCategoria.value;
+
+    produtos.forEach(function(produto) {
+        const nome = produto.querySelector("h3").textContent.toLowerCase();
+        const classe = produto.className;
+
+        const correspondeBusca = nome.includes(busca);
+
+        const correspondeCategoria =
+            categoria === "todos" || classe === categoria;
+
+        if (correspondeBusca && correspondeCategoria) {
+            produto.style.display = "block";
+        } else {
+            produto.style.display = "none";
+        }
+    });
+}
+
+campoBusca.addEventListener("input", filtrarProdutos);
+filtroCategoria.addEventListener("change", filtrarProdutos);
 
 document.querySelectorAll('.btn-comprar').forEach(function (botao) {
     botao.addEventListener('click', function () {
