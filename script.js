@@ -62,8 +62,10 @@ function filtrarProdutos() {
     });
 }
 
-campoBusca.addEventListener("input", filtrarProdutos);
-filtroCategoria.addEventListener("change", filtrarProdutos);
+if ( campoBusca && filtroCategoria) {
+    campoBusca.addEventListener("input", filtrarProdutos);
+    filtroCategoria.addEventListener("change", filtrarProdutos);
+}
 
 document.querySelectorAll('.btn-comprar').forEach(function (botao) {
     botao.addEventListener('click', function () {
@@ -159,7 +161,6 @@ function mostrarCarrinho() {
     textoVazio.hidden = carrinho.length > 0;
 }
 
-// Soma (+1) ou tira (-1) da quantidade. Se chegar a 0, o item sai do carrinho
 function mudarQuantidade(posicao, mudanca) {
     const carrinho = lerCarrinho();
     carrinho[posicao].quantidade += mudanca;
@@ -215,3 +216,23 @@ if (modalCarrinho) {
     mostrarCarrinho();
 
 }
+
+//=========== Barra de navegação que some e aparece ===========
+
+const cabecalho = document.querySelector('header');
+let ultimaPosicao = window.scrollY;
+
+window.addEventListener('scroll', function () {
+    const posicaoAtual = window.scrollY;
+
+    if (Math.abs(posicaoAtual - ultimaPosicao) < 5) return;
+
+    if (posicaoAtual > ultimaPosicao && posicaoAtual > cabecalho.offsetHeight) {
+  
+        cabecalho.classList.add('escondido');
+    } else {
+        cabecalho.classList.remove('escondido');
+    }
+
+    ultimaPosicao = posicaoAtual;
+});
