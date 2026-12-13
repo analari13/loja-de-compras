@@ -4,12 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Promocoes</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
     <header>
         <h1>Promoções</h1>
+
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="produtos.html">Produtos</a>
+            <a href="promocoes.html">Promoções</a>
+            <a href="#" id="abrir-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</a>
+        </nav>
     </header>
-    
+    <dialog id="modal-carrinho">
+        <button id="fechar-carrinho" aria-label="Fechar">&times;</button>
+        <h2>Seu carrinho</h2>
+
+        <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+        <ul id="lista-carrinho"></ul>
+
+        <p class="total-carrinho">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+        <div class="botoes-carrinho">
+            <button id="limpar-carrinho">Esvaziar</button>
+            <button id="finalizar-compra">Finalizar compra</button>
+        </div>
+    </dialog>
+    <script src="script.js"></script>
 </body>
 </html>

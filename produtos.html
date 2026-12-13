@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <header> 
-        <div class="logo-titulo">
-        <img src="imagens/logo funnytoy.png" alt="Logo FunnyToy" id="logo">
-        <h1>FunnyToy</h1>
-        </div>
 
+    <header>
+        <div class="logo-titulo">
+            <img src="imagens/logo funnytoy.png" alt="Logo FunnyToy" id="logo">
+            <h1>FunnyToy</h1>
+        </div>
 
         <nav>
             <a href="index.html">Início</a>
             <a href="produtos.html">Produtos</a>
             <a href="promocoes.html">Promoções</a>
-            <a href="carrinho.html">Carrinho</a>
+            <a href="#" id="abrir-carrinho">Carrinho (<span id="contador-carrinho">0</span>)</a>
         </nav>
     </header>
 
@@ -33,39 +32,39 @@
                 <button class="btn-comprar" data-presente="Carrinho de Controle Remoto">Comprar</button>
             </div>
 
-             <div class="carrinhos">
-                <img src="imagens/caminhaobrinquedo.jpg" alt="Caminhão Portátil">
+            <div class="carrinhos">
+                <img src="imagens/caminhaobrinquedo.jpg" alt="Caminhão portátil com 6 carros de corrida">
                 <h3>Caminhão Portátil com 6 Carros de Corrida</h3>
                 <p>R$ 409,90</p>
-                <button class="btn-comprar" data-presente="Caminhão Portátil">Comprar</button>
+                <button class="btn-comprar" data-presente="Caminhão Portátil com 6 Carros de Corrida">Comprar</button>
             </div>
 
-             <div class="carrinhos">
-                <img src="imagens/pistahotwells.webp" alt="Posta de carrinhos">
+            <div class="carrinhos">
+                <img src="imagens/pistahotwells.webp" alt="Pista de carrinhos Hot Wheels">
                 <h3>Hot Wheels Porta Carrinho Pista</h3>
                 <p>R$ 149,90</p>
-                <button class="btn-comprar" data-presente="Pista de Carrinhos">Comprar</button>
+                <button class="btn-comprar" data-presente="Hot Wheels Porta Carrinho Pista">Comprar</button>
             </div>
 
             <div class="bonecas">
-                <img src="imagens/boneca com acessorios.jpg" alt="boneca com acessorios">
+                <img src="imagens/boneca com acessorios.jpg" alt="Boneca com acessórios">
                 <h3>Boneca com Acessórios</h3>
                 <p>R$ 89,90</p>
                 <button class="btn-comprar" data-presente="Boneca com Acessórios">Comprar</button>
             </div>
 
             <div class="bonecas">
-                <img src="imagens/bonecamonsterhigh.webp" alt="boneca com acessorios">
+                <img src="imagens/bonecamonsterhigh.webp" alt="Boneca Monster High">
                 <h3>Boneca Monster High</h3>
                 <p>R$ 104,90</p>
-                <button class="btn-comprar" data-presente="Boneca com Acessórios">Comprar</button>
+                <button class="btn-comprar" data-presente="Boneca Monster High">Comprar</button>
             </div>
 
             <div class="bonecas">
-                <img src="imagens/barbiebuttefly.jpg" alt="boneca com acessorios">
+                <img src="imagens/barbiebuttefly.jpg" alt="Barbie Butterfly">
                 <h3>Barbie Butterfly</h3>
                 <p>R$ 115,90</p>
-                <button class="btn-comprar" data-presente="Boneca com Acessórios">Comprar</button>
+                <button class="btn-comprar" data-presente="Barbie Butterfly">Comprar</button>
             </div>
 
             <div class="pelucia">
@@ -79,18 +78,18 @@
                 <img src="imagens/stitchpelucia.webp" alt="Stitch de pelúcia">
                 <h3>Stitch pelúcia</h3>
                 <p>R$ 69,90</p>
-                <button class="btn-comprar" data-presente="Urso de Pelúcia">Comprar</button>
+                <button class="btn-comprar" data-presente="Stitch pelúcia">Comprar</button>
             </div>
 
             <div class="pelucia">
-                <img src="imagens/polvopelucia.webp" alt="polvo de pelúcia">
+                <img src="imagens/polvopelucia.webp" alt="Polvo de pelúcia">
                 <h3>Polvo bolofofos de Pelúcia</h3>
                 <p>R$ 69,90</p>
-                <button class="btn-comprar" data-presente="Urso de Pelúcia">Comprar</button>
+                <button class="btn-comprar" data-presente="Polvo bolofofos de Pelúcia">Comprar</button>
             </div>
 
             <div class="brinquedos">
-                <img src="imagens/blocos de montar.jpg" alt="blocos de montar">
+                <img src="imagens/blocos de montar.jpg" alt="Blocos de montar">
                 <h3>Blocos de Montar (500 peças)</h3>
                 <p>R$ 129,90</p>
                 <button class="btn-comprar" data-presente="Blocos de Montar (500 peças)">Comprar</button>
@@ -102,9 +101,23 @@
                 <p>R$ 59,90</p>
                 <button class="btn-comprar" data-presente="Quebra-cabeça (1000 peças)">Comprar</button>
             </div>
-
-
         </section>
     </main>
+    
+    <dialog id="modal-carrinho">
+        <button id="fechar-carrinho" aria-label="Fechar">&times;</button>
+        <h2>Seu carrinho</h2>
+
+        <p id="carrinho-vazio">Seu carrinho está vazio.</p>
+        <ul id="lista-carrinho"></ul>
+
+        <p class="total-carrinho">Total: <strong id="total-carrinho">R$ 0,00</strong></p>
+        <div class="botoes-carrinho">
+            <button id="limpar-carrinho">Esvaziar</button>
+            <button id="finalizar-compra">Finalizar compra</button>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
 </body>
 </html>
