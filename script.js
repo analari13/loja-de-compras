@@ -67,36 +67,64 @@ if ( campoBusca && filtroCategoria) {
     filtroCategoria.addEventListener("change", filtrarProdutos);
 }
 
-document.querySelectorAll('.btn-comprar').forEach(function (botao) {
-    botao.addEventListener('click', function () {
-        const card = botao.parentElement;
 
-        const nome = card.querySelector('h3').textContent;
+document.addEventListener('click', function (evento) {
+
+    const botao = evento.target.closest('.btn-comprar');
+
+    if (!botao) return;
+
+    const card = botao.parentElement;
+
+    const nome = card.querySelector('h3').textContent;
+
+    let preco;
+
+    const precoPromocional = card.querySelector('.preco-novo');
+
+    if (precoPromocional) {
+        preco = parseFloat(
+            precoPromocional.textContent
+                .replace('R$', '')
+                .replace(/\./g, '')
+                .replace(',', '.')
+        );
+    } else {
         const precoTexto = card.querySelector('p').textContent;
-        const preco = parseFloat(
+
+        preco = parseFloat(
             precoTexto.replace('R$', '').replace(/\./g, '').replace(',', '.')
         );
-        const imagem = card.querySelector('img').getAttribute('src');
+    }
 
-        const carrinho = lerCarrinho();
-        const itemExistente = carrinho.find(function (item) {
-            return item.nome === nome;
-        });
+    const imagem = card.querySelector('img').getAttribute('src');
 
-        if (itemExistente) {
-            itemExistente.quantidade++;
-        } else {
-            carrinho.push({ nome: nome, preco: preco, imagem: imagem, quantidade: 1 });
-        }
+    const carrinho = lerCarrinho();
 
-        salvarCarrinho(carrinho);
-        mostrarCarrinho(); // NOVO: atualiza a janela e o número no menu
-
-        botao.textContent = 'Adicionado ✓';
-        setTimeout(function () {
-            botao.textContent = 'Comprar';
-        }, 1500);
+    const itemExistente = carrinho.find(function (item) {
+        return item.nome === nome;
     });
+
+    if (itemExistente) {
+        itemExistente.quantidade++;
+    } else {
+        carrinho.push({
+            nome: nome,
+            preco: preco,
+            imagem: imagem,
+            quantidade: 1
+        });
+    }
+
+    salvarCarrinho(carrinho);
+    mostrarCarrinho();
+
+    botao.textContent = 'Adicionado ✓';
+
+    setTimeout(function () {
+        botao.textContent = 'Comprar';
+    }, 1500);
+
 });
 
 //=========== Janela do Carrinho ===========
@@ -236,3 +264,45 @@ window.addEventListener('scroll', function () {
 
     ultimaPosicao = posicaoAtual;
 });
+
+/*============ Promoções ========*/
+
+const listaPromocoes = document.querySelector("#lista-promocoes");
+
+if (listaPromocoes && typeof dados !== "undefined") {
+
+    const produtosEmPromocao = dados.filter(function(produto) {
+        return produto.precoPromocao !== null;
+    });
+
+    produtosEmPromocao.forEach(function(produto) {
+
+        const card = document.createElement("div");
+
+        const desconto = Math.round(
+            (1 - produto.precoPromocao / produto.preco) * 100
+        );
+
+        card.innerHTML = `
+            <span class="desconto">${desconto}% OFF</span>
+
+            <img src="${produto.imagem}" alt="${produto.nome}">
+
+            <h3>${produto.nome}</h3>
+
+            <p class="preco-antigo">
+                R$ ${produto.preco.toFixed(2).replace(".", ",")}
+            </p>
+
+            <p class="preco-novo">
+                R$ ${produto.precoPromocao.toFixed(2).replace(".", ",")}
+            </p>
+
+            <button class="btn-comprar" data-presente="${produto.nome}">
+                Comprar
+            </button>
+        `;
+
+        listaPromocoes.appendChild(card);
+    });
+}
