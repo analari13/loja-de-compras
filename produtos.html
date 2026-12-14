@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Produtos</title>
+    <title>Produtos | FunnyToy</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,121 +37,31 @@
             </select>
         </section>
 
-        <section class="lista-brinquedos">
-            <div class="carrinhos">
-                <img src="imagens/carrinho de controle remoto.jpg" alt="Carrinho de controle remoto">
-                <h3>Carrinho de Controle Remoto</h3>
-                <p>R$ 149,90</p>
-                <button class="btn-comprar" data-presente="Carrinho de Controle Remoto">Comprar</button>
-            </div>
+        <p id="sem-resultado" hidden>Nenhum brinquedo encontrado.</p>
 
-            <div class="carrinhos">
-                <img src="imagens/caminhaobrinquedo.jpg" alt="Caminhão portátil com 6 carros de corrida">
-                <h3>Caminhão Portátil com 6 Carros de Corrida</h3>
-                <p>R$ 409,90</p>
-                <button class="btn-comprar" data-presente="Caminhão Portátil com 6 Carros de Corrida">Comprar</button>
-            </div>
-
-            <div class="carrinhos">
-                <img src="imagens/pistahotwells.webp" alt="Pista de carrinhos Hot Wheels">
-                <h3>Hot Wheels Porta Carrinho Pista</h3>
-                <p>R$ 149,90</p>
-                <button class="btn-comprar" data-presente="Hot Wheels Porta Carrinho Pista">Comprar</button>
-            </div>
-
-            <div class="bonecas">
-                <img src="imagens/boneca com acessorios.jpg" alt="Boneca com acessórios">
-                <h3>Boneca com Acessórios</h3>
-                <p>R$ 89,90</p>
-                <button class="btn-comprar" data-presente="Boneca com Acessórios">Comprar</button>
-            </div>
-
-            <div class="bonecas">
-                <img src="imagens/bonecamonsterhigh.webp" alt="Boneca Monster High">
-                <h3>Boneca Monster High</h3>
-                <p>R$ 104,90</p>
-                <button class="btn-comprar" data-presente="Boneca Monster High">Comprar</button>
-            </div>
-
-            <div class="bonecas">
-                <img src="imagens/barbiebuttefly.jpg" alt="Barbie Butterfly">
-                <h3>Barbie Butterfly</h3>
-                <p>R$ 115,90</p>
-                <button class="btn-comprar" data-presente="Barbie Butterfly">Comprar</button>
-            </div>
-
-            <div class="pelucia">
-                <img src="imagens/urso-de-pelucia.jpg" alt="Urso de pelúcia">
-                <h3>Urso de Pelúcia</h3>
-                <p>R$ 69,90</p>
-                <button class="btn-comprar" data-presente="Urso de Pelúcia">Comprar</button>
-            </div>
-
-            <div class="pelucia">
-                <img src="imagens/stitchpelucia.webp" alt="Stitch de pelúcia">
-                <h3>Stitch pelúcia</h3>
-                <p>R$ 69,90</p>
-                <button class="btn-comprar" data-presente="Stitch pelúcia">Comprar</button>
-            </div>
-
-            <div class="pelucia">
-                <img src="imagens/polvopelucia.webp" alt="Polvo de pelúcia">
-                <h3>Polvo bolofofos de Pelúcia</h3>
-                <p>R$ 69,90</p>
-                <button class="btn-comprar" data-presente="Polvo bolofofos de Pelúcia">Comprar</button>
-            </div>
-
-            <div class="jogos">
-                <img src="imagens/blocos de montar.jpg" alt="Blocos de montar">
-                <h3>Blocos de Montar (500 peças)</h3>
-                <p>R$ 129,90</p>
-                <button class="btn-comprar" data-presente="Blocos de Montar (500 peças)">Comprar</button>
-            </div>
-
-            <div class="jogos">
-                <img src="imagens/quebra-cabeca.jpg" alt="Quebra-cabeça de 1000 peças">
-                <h3>Quebra-cabeça (1000 peças)</h3>
-                <p>R$ 59,90</p>
-                <button class="btn-comprar" data-presente="Quebra-cabeça (1000 peças)">Comprar</button>
-            </div>
-
-            <div class="jogos">
-                <img src="imagens/Yoyo.jpeg" alt="yoyo">
-                <h3>Yoyo</h3>
-                <p>R$ 15,90</p>
-                <button class="btn-comprar" data-presente="Yoyo">Comprar</button>
-            </div>
-
-            <div class="jogos">
-                <img src="imagens/Domino.jpeg" alt="Domino">
-                <h3>DOmino</h3>
-                <p>R$ 34,99</p>
-                <button class="btn-comprar" data-presente="Domino">Comprar</button>
-            </div>
-            
-            <div class="jogos">
-                <img src="imagens/Cubo-magico.jpeg" alt="Cubo-magico">
-                <h3>Cubo-magico</h3>
-                <p>R$ 50,50</p>
-                <button class="btn-comprar" data-presente="Cubo-magico">Comprar</button>
-            </div>
-
-            <div class="jogos">
-                <img src="imagens/jenga.jpeg" alt="jenga">
-                <h3>jenga</h3>
-                <p>R$ 60,90</p>
-                <button class="btn-comprar" data-presente="jenga">Comprar</button>
-            </div>
-
-            <div class="jogos">
-                <img src="imagens/Crocodilo-Dentista.jpeg" alt="Crocodilo-Dentista">
-                <h3>Crocodilo-Dentista</h3>
-                <p>R$ 89,90</p>
-                <button class="btn-comprar" data-presente="Crocodilo-Dentista">Comprar</button>
-            </div>
-        </section>
+        <section class="lista-brinquedos" id="lista-produtos"></section>
     </main>
-    
+
+    <footer>
+        <div class="footer-conteudo">
+            <div class="footer-marca">
+                <img src="imagens/logo funnytoy.png" alt="Logo FunnyToy">
+                <p>FunnyToy</p>
+                <span>Diversão para todas as idades!</span>
+            </div>
+
+            <div class="footer-alunos">
+                <h4>Criado pelos alunos</h4>
+                <ul>
+                    <li>Ana Larissa dos Santos Ledo Melo</li>
+                    <li>João Guilherme Silva Souza</li>
+                    <li>Mariana Souza Pereira</li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer-copy">© 2026 FunnyToy. Todos os direitos reservados.</p>
+    </footer>
+
     <dialog id="modal-carrinho">
         <button id="fechar-carrinho" aria-label="Fechar">&times;</button>
         <h2>Seu carrinho</h2>
@@ -166,6 +76,7 @@
         </div>
     </dialog>
 
+    <script src="dado_produtos.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

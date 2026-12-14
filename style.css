@@ -460,3 +460,34 @@ footer h4 {
         text-align: center;
     }
 }
+
+/*Promoções*/
+.lista-brinquedos > div.em-promocao {
+    border: 2px solid var(--verde);
+}
+
+.desconto {
+    display: inline-block;
+    background-color: var(--verde);
+    color: var(--branco);
+    font-weight: bold;
+    font-size: 14px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.lista-brinquedos .preco-antigo {
+    text-decoration: line-through;
+    color: #888888;
+    font-size: 15px;
+    font-weight: normal;
+    margin-bottom: 2px;
+}
+
+#sem-resultado {
+    text-align: center;
+    font-size: 18px;
+    color: #666;
+    padding: 20px;
+}
