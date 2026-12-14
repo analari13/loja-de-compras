@@ -460,17 +460,3 @@ footer h4 {
         text-align: center;
     }
 }
-
-/*Promoções*/
-.preco-antigo {
-    text-decoration: line-through;
-    color: #888888;
-    font-size: 16px;
-}
-
-.desconto {
-    background-color: #8AC926;
-    padding: 5px;
-    border-radius: 20px;
-}
-
